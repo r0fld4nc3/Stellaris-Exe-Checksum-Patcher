@@ -99,7 +99,7 @@ def _parse_site_overrides(patch_name: str, overrides_data: Dict) -> Dict[str, Li
         for offset in offsets:
             try:
                 overrides[checksum].append(int(offset, 16))
-            except TypeError, ValueError:
+            except (TypeError, ValueError):
                 log.warning(f"Skipping invalid site override '{offset}' of '{patch_name}'. Use hex, ex.: '0x1ad54e'.")
 
     return overrides

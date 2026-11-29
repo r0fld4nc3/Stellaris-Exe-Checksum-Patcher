@@ -125,7 +125,7 @@ class Updater:
 
             try:
                 self._checks[version_key] = SavedUpdateCheck.from_dict(saved_checks[version_key])
-            except KeyError, TypeError, ValueError:
+            except (KeyError, TypeError, ValueError):
                 log.warning(f"Ignoring damaged saved update check: {version_key}", silent=True)
 
     def _save_checks(self) -> None:
